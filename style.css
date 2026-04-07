@@ -1,0 +1,145 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Segoe UI",sans-serif;
+}
+
+body{
+background:#343541;
+height:100vh;
+}
+
+/* App layout */
+.app{
+display:flex;
+height:100vh;
+}
+
+/* Sidebar */
+.sidebar{
+width:250px;
+background:#202123;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+margin-bottom:20px;
+}
+
+.sidebar button{
+width:100%;
+padding:10px;
+background:#19c37d;
+border:none;
+color:white;
+cursor:pointer;
+margin-bottom:20px;
+}
+
+.sidebar ul{
+list-style:none;
+font-size:14px;
+}
+
+.sidebar li{
+padding:6px 0;
+border-bottom:1px solid #444;
+}
+
+/* Chat area */
+.chat-container{
+flex:1;
+display:flex;
+flex-direction:column;
+background:#444654;
+}
+
+/* Header */
+.header{
+background:#202123;
+color:white;
+padding:15px;
+text-align:center;
+}
+
+/* Chatbox */
+#chatbox{
+flex:1;
+padding:20px;
+overflow-y:auto;
+}
+
+/* Messages */
+.user-message{
+background:#19c37d;
+color:white;
+padding:10px 14px;
+border-radius:12px;
+margin:6px 0;
+max-width:60%;
+margin-left:auto;
+}
+
+.bot-message{
+background:#3e3f4b;
+color:white;
+padding:10px 14px;
+border-radius:12px;
+margin:6px 0;
+max-width:60%;
+}
+
+/* Input */
+.input-area{
+display:flex;
+padding:10px;
+background:#202123;
+}
+
+#userInput{
+flex:1;
+padding:10px;
+border:none;
+border-radius:6px;
+outline:none;
+}
+
+button{
+margin-left:8px;
+padding:10px 18px;
+border:none;
+background:#19c37d;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+/* Footer */
+.footer{
+text-align:center;
+padding:10px;
+background:#81ee72;
+color:#f78282;
+}
+
+/* Mobile */
+@media(max-width:768px){
+
+.sidebar{
+display:none;
+}
+
+.user-message,
+.bot-message{
+max-width:85%;
+}
+
+}
+.time{
+font-size:11px;
+opacity:0.7;
+margin-top:4px;
+text-align:right;
+}

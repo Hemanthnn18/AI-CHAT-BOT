@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Chatbot </title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- Sidebar -->
+<div class="sidebar">
+
+<h2>AI CHAT BOT</h2>
+
+<button onclick="newChat()">+ New Chat</button>
+
+
+</div>
+
+<!-- Main Chat Area -->
+<div class="chat-container">
+
+<div class="header">
+ Ai Chat Assistant
+</div>
+
+<div id="chatbox"></div>
+
+<div class="input-area">
+<input type="text" id="userInput" placeholder="Type your message...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<div class="footer">
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+function getTime(){
+let now = new Date();
+let hours = now.getHours().toString().padStart(2,'0');
+let minutes = now.getMinutes().toString().padStart(2,'0');
+return hours + ":" + minutes;
+}
+
+let chats = JSON.parse(localStorage.getItem("chats")) || {};
+let currentChat = null;
+
+/* Create new chat */
+function newChat(){
+
+currentChat = "chat_" + Date.now();
+chats[currentChat] = [];
+
+saveChats();
+renderHistory();
+document.getElementById("chatbox").innerHTML="";
+
+}
+
+/* Send message */
+function sendMessage(){
+
+let input = document.getElementById("userInput");
+let message = input.value.trim();
+let chatbox = document.getElementById("chatbox");
+
+if(message==="") return;
+
+if(!currentChat){
+newChat();
+}
+
+/* user message */
+chatbox.innerHTML += `<div class="user-message">${message}</div>`;
+
+chats[currentChat].push({sender:"user",text:message});
+
+chatbox.innerHTML += `<div class="bot-message" id="typing">Typing...</div>`;
+chatbox.scrollTop = chatbox.scrollHeight;
+
+fetch("/chat",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({message:message})
+})
+.then(res=>res.json())
+.then(data=>{
+
+document.getElementById("typing").remove();
+
+chatbox.innerHTML += `<div class="bot-message">${data.response}</div>`;
+
+chats[currentChat].push({
+sender:"bot",
+text:data.response,
+time:getTime()
+});
+
+saveChats();
+renderHistory();
+
+chatbox.scrollTop = chatbox.scrollHeight;
+
+});
+
+input.value="";
+
+}
+
+/* Save chats */
+function saveChats(){
+localStorage.setItem("chats", JSON.stringify(chats));
+}
+
+/* Sidebar chat list */
+function renderHistory(){
+
+let list = document.getElementById("history");
+list.innerHTML="";
+
+Object.keys(chats).reverse().forEach(id=>{
+
+let li = document.createElement("li");
+
+let firstMsg = chats[id][0]?.text || "New Chat";
+
+li.textContent = firstMsg.substring(0,25);
+
+li.onclick = ()=>loadChat(id);
+
+list.appendChild(li);
+
+});
+
+}
+
+/* Load chat */
+function loadChat(id){
+
+currentChat = id;
+let chatbox = document.getElementById("chatbox");
+chatbox.innerHTML = "";
+
+chats[id].forEach(msg=>{
+
+if(msg.sender==="user"){
+chatbox.innerHTML += `
+<div class="user-message">
+${msg.text}
+<div class="time">${msg.time}</div>
+</div>`;
+}else{
+chatbox.innerHTML += `
+<div class="bot-message">
+${msg.text}
+<div class="time">${msg.time}</div>
+</div>`;
+}
+
+});
+
+}
+
+/* Enter key send */
+document.getElementById("userInput").addEventListener("keypress",function(e){
+
+if(e.key==="Enter"){
+sendMessage();
+}
+
+});
+
+/* Load history on start */
+renderHistory();
+
+</script>
+
+</body>
+</html>

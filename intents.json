@@ -1,0 +1,49 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning"],
+      "responses": ["Hello!", "Hi there!", "Hey! How can I help you?"]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you", "Goodbye"],
+      "responses": ["Goodbye!", "See you later!"]
+    },
+    {
+      "tag": "name",
+      "patterns": ["What is your name?", "Who are you?"],
+      "responses": ["MY NAME NOVA. I am an AI chatbot.", "MY NAME IS NOVA."]
+    },
+    {
+      "tag": "python",
+      "patterns": ["What is Python?", "Explain Python"],
+      "responses": ["Python is a high-level programming language used for AI, web development, and data science."]
+    },
+    {
+      "tag": "html",
+      "patterns": ["What is HTML?", "Explain HTML"],
+      "responses": ["HTML stands for HyperText Markup Language and it is used to create web pages."]
+    },
+    {
+      "tag": "css",
+      "patterns": ["What is CSS?", "Explain CSS"],
+      "responses": ["CSS is used to style and design web pages."]
+    },
+    {
+      "tag": "javascript",
+      "patterns": ["What is JavaScript?", "Explain JavaScript"],
+      "responses": ["JavaScript is used to make websites interactive."]
+    },
+    {
+      "tag": "database",
+      "patterns": ["What is database?", "Explain database"],
+      "responses": ["A database is a collection of organized data."]
+    },
+    {
+      "tag": "ai",
+      "patterns": ["What is AI?", "Explain artificial intelligence"],
+      "responses": ["Artificial Intelligence allows machines to learn and make decisions like humans."]
+    }
+  ]
+}
